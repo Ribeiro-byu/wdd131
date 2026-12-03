@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contato e Desapego do Brechó da Gui — endereço, horário, regras de consignação e formulário para envio de peças ou dúvidas.">
+  <meta name="author" content="Eliza Ribeiro">
+  <title>Contato e Desapego — Brechó da Gui</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos/brecho.css">
+  <link rel="icon" href="data:,">
+
+  <script src="scripts/brecho.js" defer></script>
+  <script src="scripts/contato.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">Brechó da Gui</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir ou fechar menu de navegação">
+        ☰
+      </button>
+
+      <nav id="menu-principal" class="site-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html" aria-current="page">Contato e Desapego</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="section">
+    <div class="container">
+      <header class="page-intro">
+        <h1>Contato e Desapego</h1>
+        <p>Tire dúvidas sobre pedidos ou envie os dados das roupas que deseja vender ou deixar em consignação no brechó.</p>
+      </header>
+
+      <div class="contato-layout">
+        <section class="info-card" aria-labelledby="titulo-loja">
+          <h2 id="titulo-loja">Loja Física e Regras de Desapego</h2>
+          <p><strong>Endereço:</strong> Rua Da Trindade, 1770 cs15 — Bairro Cajuru</p>
+          <p><strong>Horário de atendimento:</strong> Sábado, das 9h às 18h</p>
+
+          <h3>Como funciona o desapego (venda ou consignação)</h3>
+          <ul>
+            <li>Peças limpas, passadas e em ótimo estado de conservação, sem rasgos ou manchas permanentes.</li>
+            <li>Curadoria sujeita à seleção da equipe conforme a estação e a procura do público.</li>
+            <li>Na consignação, a peça fica exposta por um período combinado e o acerto ocorre após a venda.</li>
+          </ul>
+        </section>
+
+        <section class="form-card" aria-labelledby="titulo-form">
+          <h2 id="titulo-form">Enviar Dúvida ou Proposta de Desapego</h2>
+
+          <form id="form-contato-desapego" novalidate>
+            <div class="campo-grupo">
+              <label for="nome-visitante">Nome completo</label>
+              <input id="nome-visitante" name="nome" type="text" required autocomplete="name">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="email-visitante">E-mail</label>
+              <input id="email-visitante" name="email" type="email" required autocomplete="email">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="assunto-mensagem">Tipo de contato</label>
+              <select id="assunto-mensagem" name="assunto" required>
+                <option value="">Selecione uma opção</option>
+                <option value="consignacao">Desapego — Consignação</option>
+                <option value="venda-direta">Desapego — Venda direta</option>
+                <option value="duvida-peca">Dúvida sobre peça ou entrega</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="quantidade-pecas">Quantidade aproximada de peças (se aplicável)</label>
+              <input id="quantidade-pecas" name="quantidade" type="number" min="0" max="100" value="0">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="descricao-pecas">Detalhes das peças ou mensagem</label>
+              <textarea id="descricao-pecas" name="mensagem" rows="4" required placeholder="Ex.: Tenho 6 casacos e calças tamanho M em ótimo estado..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+
+            <div id="mensagem-formulario" class="mensagem-feedback" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Brechó da Gui</h3>
+        <p>Rua Da Trindade, 1770 cs15 — Bairro Cajuru</p>
+        <p>&copy; <span id="ano-atual">2026</span> Brechó da Gui</p>
+      </div>
+
+      <div>
+        <h3>Links Rápidos</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Horário e Referências</h3>
+        <p>Sábado, das 9h às 18h</p>
+        <p><a href="referencias.html">Referências</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

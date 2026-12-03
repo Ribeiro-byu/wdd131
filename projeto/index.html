@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brechó da Gui — moda sustentável, curadoria afetiva e consumo consciente com catálogo de peças e espaço de desapego.">
+  <meta name="author" content="Eliza Ribeiro">
+  <title>Brechó da Gui — Moda Sustentável e Curadoria</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos/brecho.css">
+  <link rel="icon" href="data:,">
+
+  <script src="scripts/brecho.js" defer></script>
+  <script src="scripts/catalogo.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">Brechó da Gui</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir ou fechar menu de navegação">
+        ☰
+      </button>
+
+      <nav id="menu-principal" class="site-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 id="titulo-hero">Moda sustentável com cuidado de loja de bairro</h1>
+          <p>Peças garimpadas com carinho que unem moda circular, consumo consciente e personalidade para o seu guarda-roupa.</p>
+          <a class="btn btn-primary" href="catalogo.html">Ver Catálogo</a>
+        </div>
+
+        <div class="hero-media">
+          <img src="imagens/hero-brecho.jpg" alt="Arara com roupas selecionadas e curadoria do Brechó da Gui" width="640" height="420">
+        </div>
+      </div>
+    </section>
+
+    <section class="section historia" aria-labelledby="titulo-historia">
+      <div class="container historia-grid">
+        <img src="imagens/historia-curadoria.jpg" alt="Peças de roupa organizadas com cuidado na curadoria do Brechó da Gui" width="560" height="380" loading="lazy">
+
+        <div>
+          <h2 id="titulo-historia">Nossa História &amp; Consumo Consciente</h2>
+          <p>O Brechó da Gui nasceu da inspiração e do carinho do brechó físico da minha tia. Cada peça é escolhida a dedo para prolongar o ciclo das roupas, incentivar o consumo consciente e manter a proximidade de uma loja de bairro.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section destaques" aria-labelledby="titulo-destaques">
+      <div class="container">
+        <h2 id="titulo-destaques">Destaques da Semana</h2>
+        <div id="destaques-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <section class="section desapego-faixa" aria-labelledby="titulo-desapego">
+      <div class="container faixa-desapego">
+        <div>
+          <h2 id="titulo-desapego">Tem roupas paradas em ótimo estado?</h2>
+          <p>Conheça as regras para vender ou deixar peças em consignação no brechó e envie os detalhes pelo formulário.</p>
+        </div>
+        <a class="btn btn-secondary" href="contato.html">Quero Desapegar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Brechó da Gui</h3>
+        <p>Rua Da Trindade, 1770 cs15 — Bairro Cajuru</p>
+        <p>&copy; <span id="ano-atual">2026</span> Brechó da Gui</p>
+      </div>
+
+      <div>
+        <h3>Links Rápidos</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Horário e Referências</h3>
+        <p>Sábado, das 9h às 18h</p>
+        <p><a href="referencias.html">Referências</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

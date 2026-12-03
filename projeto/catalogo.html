@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de peças do Brechó da Gui — filtre por categoria e tamanho, adicione à sacola e calcule o frete ou retirada.">
+  <meta name="author" content="Eliza Ribeiro">
+  <title>Catálogo — Brechó da Gui</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos/brecho.css">
+  <link rel="icon" href="data:,">
+
+  <script src="scripts/brecho.js" defer></script>
+  <script src="scripts/catalogo.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">Brechó da Gui</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir ou fechar menu de navegação">
+        ☰
+      </button>
+
+      <nav id="menu-principal" class="site-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="section">
+    <div class="container">
+      <header class="page-intro">
+        <h1>Catálogo de Peças</h1>
+        <p>Filtre por categoria e tamanho, adicione peças à sacola e escolha entre retirada na loja ou entrega com cálculo automático.</p>
+      </header>
+
+      <section class="filtros-box" aria-label="Filtros do catálogo">
+        <div class="campo-grupo">
+          <label for="filtro-categoria">Categoria</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="todas">Todas as categorias</option>
+            <option value="casacos">Casacos</option>
+            <option value="calcas">Calças</option>
+            <option value="blusas">Blusas</option>
+            <option value="vestidos">Vestidos</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="filtro-tamanho">Tamanho</label>
+          <select id="filtro-tamanho" name="tamanho">
+            <option value="todos">Todos os tamanhos</option>
+            <option value="P">P</option>
+            <option value="M">M</option>
+            <option value="G">G</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="catalogo-layout">
+        <section aria-labelledby="titulo-pecas">
+          <h2 id="titulo-pecas">Peças Disponíveis</h2>
+          <div id="catalogo-lista" class="cards-grid"></div>
+        </section>
+
+        <aside class="sacola-box" aria-labelledby="titulo-sacola">
+          <h2 id="titulo-sacola">Sacola Virtual</h2>
+          <div id="sacola-itens"></div>
+
+          <div class="campo-grupo">
+            <label for="tipo-frete">Entrega ou Retirada</label>
+            <select id="tipo-frete" name="tipo-frete">
+              <option value="retirada">Retirada na loja (Grátis)</option>
+              <option value="centro">Entrega — Centro (R$ 18,00)</option>
+              <option value="bairros_proximos">Entrega — Bairros próximos (R$ 12,00)</option>
+              <option value="outras_regioes">Entrega — Outras regiões (R$ 25,00)</option>
+            </select>
+          </div>
+
+          <div id="resumo-pedido" class="resumo-pedido" aria-live="polite"></div>
+
+          <button id="btn-finalizar-pedido" type="button" class="btn btn-secondary">
+            Finalizar Pedido
+          </button>
+
+          <div id="confirmacao-pedido" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Brechó da Gui</h3>
+        <p>Rua Da Trindade, 1770 cs15 — Bairro Cajuru</p>
+        <p>&copy; <span id="ano-atual">2026</span> Brechó da Gui</p>
+      </div>
+
+      <div>
+        <h3>Links Rápidos</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Horário e Referências</h3>
+        <p>Sábado, das 9h às 18h</p>
+        <p><a href="referencias.html">Referências</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
