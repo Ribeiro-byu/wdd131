@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Catálogo de peças do Brechó da Gui — filtre por categoria e tamanho, adicione à sacola e calcule o frete ou retirada.">
+    content="Catálogo de peças do Brechó da Gui — filtre por categoria, público e tamanho, adicione à sacola e calcule o frete ou retirada.">
   <meta name="author" content="Eliza Ribeiro">
   <title>Catálogo — Brechó da Gui</title>
 
@@ -52,8 +52,8 @@
 
       <header class="page-intro">
         <h1>Catálogo de Peças</h1>
-        <p>Filtre por categoria e tamanho, adicione peças à sacola e escolha entre retirada na loja ou entrega com
-          cálculo automático.</p>
+        <p>Filtre por categoria, público e tamanho, adicione peças à sacola e escolha entre retirada na loja ou entrega
+          com cálculo automático.</p>
       </header>
 
       <section class="filtros-box" aria-label="Filtros do catálogo">
@@ -66,6 +66,15 @@
             <option value="calcas">Calças</option>
             <option value="blusas">Blusas</option>
             <option value="vestidos">Vestidos</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="filtro-publico">Público</label>
+          <select id="filtro-publico" name="publico">
+            <option value="todos">Adulto e Infantil</option>
+            <option value="adulto">Adulto</option>
+            <option value="infantil">Infantil</option>
           </select>
         </div>
 
@@ -116,6 +125,34 @@
         </aside>
 
       </div>
+
+      <!-- Janela de fotos das peças -->
+      <div id="galeria-modal" class="galeria-modal" hidden>
+        <div class="galeria-conteudo" role="dialog" aria-modal="true" aria-labelledby="galeria-titulo">
+
+          <button id="fechar-galeria" type="button" class="galeria-fechar" aria-label="Fechar galeria">
+            &times;
+          </button>
+
+          <h2 id="galeria-titulo">Fotos da peça</h2>
+
+          <div class="galeria-controles">
+            <button id="foto-anterior" type="button" aria-label="Foto anterior">
+              &#10094;
+            </button>
+
+            <img id="galeria-imagem" src="" alt="Foto da peça">
+
+            <button id="proxima-foto" type="button" aria-label="Próxima foto">
+              &#10095;
+            </button>
+          </div>
+
+          <p id="galeria-contador" aria-live="polite"></p>
+
+        </div>
+      </div>
+
     </div>
   </main>
 
