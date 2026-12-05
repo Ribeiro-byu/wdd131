@@ -4,52 +4,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Página de referências e créditos de imagens e fontes utilizadas no site Brechó da Gui.">
+
+  <meta name="description" content="Referências e créditos dos recursos utilizados no site Brechó da Gui.">
   <meta name="author" content="Eliza Ribeiro">
+
   <title>Referências — Brechó da Gui</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos/brecho.css">
   <link rel="icon" href="data:,">
+
+  <script src="scripts/brecho.js" defer></script>
 </head>
 
 <body>
-  <header>
-    <h1>Referências e Créditos — Brechó da Gui</h1>
-    <p>Fontes das imagens, recursos tipográficos e materiais utilizados na construção deste projeto (WDD 131).</p>
+
+  <a class="skip-link" href="#conteudo-principal">
+    Ir para o conteúdo principal
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand-logo" href="index.html">Brechó da Gui</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"
+        aria-label="Abrir ou fechar menu de navegação">
+        ☰
+      </button>
+
+      <nav id="menu-principal" class="site-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </nav>
+
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Imagens Utilizadas</h2>
-      <ul>
-        <li>
-          <strong>Imagem Hero (<code>imagens/hero-brecho.jpg</code>):</strong> Fotografia de arara de roupas selecionadas — substituir pelo nome do autor, plataforma (ex.: Unsplash ou Pexels) e link direto da imagem utilizada.
-        </li>
-        <li>
-          <strong>Imagem História (<code>imagens/historia-curadoria.jpg</code>):</strong> Fotografia de curadoria e peças organizadas — substituir pelo nome do autor, plataforma e link direto da imagem utilizada.
-        </li>
-        <li>
-          <strong>Imagens do Catálogo (<code>imagens/casaco-m.jpg</code>, <code>imagens/calca-m.jpg</code>, <code>imagens/blusa-p.jpg</code>, <code>imagens/jaqueta-g.jpg</code>, <code>imagens/mom-jeans-m.jpg</code>, <code>imagens/vestido-p.jpg</code>):</strong> Fotografias ilustrativas das peças de vestuário — substituir pelos respectivos autores, plataformas e URLs originais.
-        </li>
-      </ul>
-    </section>
+  <main id="conteudo-principal" class="section">
 
-    <section>
-      <h2>Tipografia e Recursos</h2>
-      <ul>
-        <li>
-          <strong>Google Fonts:</strong> Famílias tipográficas <em>Playfair Display</em> e <em>Inter</em>, disponíveis em <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">fonts.google.com</a>.
-        </li>
-        <li>
-          <strong>Textos e Conceito:</strong> Conteúdo original redigido por Eliza Ribeiro para o projeto Brechó da Gui (WDD 131).
-        </li>
-      </ul>
-    </section>
+    <div class="container">
 
-    <p><a href="index.html">&larr; Voltar para a Página Inicial do Brechó da Gui</a></p>
+      <header class="page-intro">
+        <h1>Referências e Créditos</h1>
+        <p>
+          Fontes dos recursos utilizados na construção do site
+          Brechó da Gui, desenvolvido como projeto da disciplina WDD 131.
+        </p>
+      </header>
+
+      <section class="info-card" aria-labelledby="titulo-imagens">
+
+        <h2 id="titulo-imagens">Imagens utilizadas</h2>
+
+        <p>
+          As imagens abaixo estão armazenadas na pasta
+          <strong>imagens</strong> do projeto.
+        </p>
+
+        <h3>Imagens da página inicial</h3>
+
+        <ul>
+          <li>Arara com roupas — <code>imagens/Arara com roupas.png</code>.</li>
+          <li>Peças selecionadas — <code>imagens/Peças selecionadas.png</code>.</li>
+        </ul>
+
+        <p>
+          <strong>Crédito:</strong> imagens geradas com auxílio da ferramenta Meta AI.
+        </p>
+
+        <h3>Imagens do catálogo</h3>
+
+        <ul>
+          <li>Calça jeans tamanho M — <code>imagens/Calça jeans M.png</code>.</li>
+          <li>Calça jeans vista de frente — <code>imagens/Calça jeans frente M.png</code>.</li>
+          <li>Casaco azul adulto tamanho M — <code>imagens/casaco azul adulto M.png</code>.</li>
+          <li>Casaco verde tamanho G — <code>imagens/Casaco verde G.png</code>.</li>
+          <li>Casaco vermelho tamanho M — <code>imagens/Casaco vermelho M.png</code>.</li>
+          <li>Casaco azul infantil — <code>imagens/Casaco azul infantil.png</code>.</li>
+          <li>Casaco azul infantil fechado — <code>imagens/Casaco azul infantil fechado.png</code>.</li>
+        </ul>
+
+        <p>
+          <strong>Crédito:</strong> fotografias próprias, tiradas para o projeto Brechó da Gui.
+        </p>
+
+      </section>
+
+      <section class="info-card" aria-labelledby="titulo-fontes">
+
+        <h2 id="titulo-fontes">Tipografia e recursos</h2>
+
+        <ul>
+          <li>
+            <strong>Google Fonts:</strong>
+            famílias tipográficas Playfair Display e Inter.
+            Disponíveis em
+            <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">
+              Google Fonts
+            </a>.
+          </li>
+
+          <li>
+            <strong>HTML:</strong>
+            estrutura e organização das páginas do site.
+          </li>
+
+          <li>
+            <strong>CSS:</strong>
+            estilização, cores, layout e adaptação para diferentes telas.
+          </li>
+
+          <li>
+            <strong>JavaScript:</strong>
+            funcionalidades de filtros, galeria de imagens,
+            sacola de compras, formulário e menu responsivo.
+          </li>
+
+          <li>
+            <strong>Conteúdo:</strong>
+            textos e organização do projeto desenvolvidos
+            para o Brechó da Gui.
+          </li>
+        </ul>
+
+      </section>
+
+      <p>
+        <a class="btn btn-secondary" href="index.html">
+          Voltar para a página inicial
+        </a>
+      </p>
+
+    </div>
+
   </main>
 
-  <footer>
-    <p>&copy; 2026 Eliza Ribeiro — WDD 131 | Projeto: Brechó da Gui</p>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div>
+        <h3>Brechó da Gui</h3>
+        <p>Rua da Trindade, 1770 cs15 — Bairro Cajuru</p>
+        <p>&copy; <span id="ano-atual">2026</span> Brechó da Gui</p>
+      </div>
+
+      <div>
+        <h3>Links Rápidos</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="contato.html">Contato e Desapego</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Referências</h3>
+        <p><a href="referencias.html" aria-current="page">Referências e Créditos</a></p>
+      </div>
+
+    </div>
   </footer>
+
 </body>
 
 </html>
