@@ -1,12 +1,76 @@
 const CHAVE_SACOLA = "brechoDaGui_sacola";
 
 const PECAS_CATALOGO = [
-  { id: "p1", nome: "Casaco Trench Coat Bege", categoria: "casacos", tamanho: "M", preco: 129.0, destaque: true, imagem: "imagens/casaco-m.jpg", alt: "Casaco trench coat bege tamanho M" },
-  { id: "p2", nome: "Calça Alfaiataria Cintura Alta", categoria: "calcas", tamanho: "M", preco: 89.0, destaque: true, imagem: "imagens/calca-m.jpg", alt: "Calça de alfaiataria cintura alta tamanho M" },
-  { id: "p3", nome: "Blusa Tricô Ponto Aberto", categoria: "blusas", tamanho: "P", preco: 64.0, destaque: true, imagem: "imagens/blusa-p.jpg", alt: "Blusa de tricô ponto aberto tamanho P" },
-  { id: "p4", nome: "Jaqueta Jeans Vintage", categoria: "casacos", tamanho: "G", preco: 115.0, destaque: false, imagem: "imagens/jaqueta-g.jpg", alt: "Jaqueta jeans vintage tamanho G" },
-  { id: "p5", nome: "Calça Mom Jeans Lavagem Clara", categoria: "calcas", tamanho: "M", preco: 78.0, destaque: false, imagem: "imagens/mom-jeans-m.jpg", alt: "Calça mom jeans lavagem clara tamanho M" },
-  { id: "p6", nome: "Vestido Midi Floral", categoria: "vestidos", tamanho: "P", preco: 95.0, destaque: false, imagem: "imagens/vestido-p.jpg", alt: "Vestido midi floral tamanho P" }
+  {
+    id: "p1",
+    nome: "Calça Jeans M",
+    categoria: "calcas",
+    tamanho: "M",
+    preco: 28.0,
+    destaque: true,
+    imagem: "imagens/Calça jeans M.jpg",
+    alt: "Calça jeans tamanho M"
+  },
+  {
+    id: "p2",
+    nome: "Casaco Azul Adulto M",
+    categoria: "casacos",
+    tamanho: "M",
+    preco: 30.0,
+    destaque: true,
+    imagem: "imagens/casaco azul adulto M.jpg",
+    alt: "Casaco azul adulto tamanho M"
+  },
+  {
+    id: "p3",
+    nome: "Casaco Verde G",
+    categoria: "casacos",
+    tamanho: "G",
+    preco: 30.0,
+    destaque: true,
+    imagem: "imagens/Casaco verde G.jpg",
+    alt: "Casaco verde tamanho G"
+  },
+  {
+    id: "p4",
+    nome: "Casaco Vermelho M",
+    categoria: "casacos",
+    tamanho: "M",
+    preco: 29.0,
+    destaque: false,
+    imagem: "imagens/Casaco vermelho M.jpg",
+    alt: "Casaco vermelho tamanho M"
+  },
+  {
+    id: "p5",
+    nome: "Casaco Azul Infantil",
+    categoria: "casacos",
+    tamanho: "P",
+    preco: 25.0,
+    destaque: false,
+    imagem: "imagens/Casaco azul infantil.jpg",
+    alt: "Casaco azul infantil"
+  },
+  {
+    id: "p6",
+    nome: "Calça Jeans Frente M",
+    categoria: "calcas",
+    tamanho: "M",
+    preco: 27.0,
+    destaque: false,
+    imagem: "imagens/Calça jeans frente M.jpg",
+    alt: "Calça jeans vista frontal tamanho M"
+  },
+  {
+    id: "p7",
+    nome: "Casaco Azul Infantil Fechado",
+    categoria: "casacos",
+    tamanho: "P",
+    preco: 25.0,
+    destaque: false,
+    imagem: "imagens/Casaco azul infantil fechado.jpg",
+    alt: "Casaco azul infantil fechado"
+  }
 ];
 
 const FRETES = {
@@ -36,6 +100,30 @@ function filtrarPecas() {
     const okTam = tam === "todos" || peca.tamanho === tam;
     return okCat && okTam;
   });
+}
+
+function mostrarDestaques() {
+  const destaquesGrid = document.querySelector("#destaques-grid");
+  if (!destaquesGrid) {
+    return;
+  }
+
+  const destaques = PECAS_CATALOGO.filter((peca) => peca.destaque);
+  destaquesGrid.innerHTML = destaques
+    .map(
+      (peca) => `
+      <article class="card">
+        <img src="${peca.imagem}" alt="${peca.alt}" width="360" height="260" loading="lazy">
+        <h3>${peca.nome}</h3>
+        <div class="card-meta">
+          <span>Tamanho: ${peca.tamanho}</span>
+          <span class="card-preco">${formatarMoeda(peca.preco)}</span>
+        </div>
+        <a class="btn btn-secondary" href="catalogo.html">Ver no Catálogo</a>
+      </article>
+    `
+    )
+    .join("");
 }
 
 function mostrarCatalogo() {
@@ -147,6 +235,7 @@ function iniciarCatalogo() {
     msgEl.innerHTML = `<p class="sucesso">Pedido registrado (${totalPecas} peça(s)). Obrigado pela sua compra consciente!</p>`;
   });
 
+  mostrarDestaques();
   mostrarCatalogo();
   mostrarSacola();
 }
