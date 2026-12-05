@@ -590,3 +590,15 @@ textarea {
     font-size: 1rem;
   }
 }
+
+/* Menu aberto em telas pequenas */
+@media (max-width: 767px) {
+  .site-nav.menu-aberto {
+    display: block;
+  }
+
+  .site-nav.menu-aberto .nav-list {
+    display: flex;
+    flex-direction: column;
+  }
+}
