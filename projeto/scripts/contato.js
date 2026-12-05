@@ -15,13 +15,13 @@ function iniciarFormularioContato() {
     const descricao = document.querySelector("#descricao-pecas").value.trim();
 
     if (!nome || !email || !assunto || !descricao) {
-      mensagem.textContent = "Preencha todos os campos obrigatórios.";
+      mensagem.textContent = `Preencha todos os campos obrigatórios.`;
       return;
     }
 
     if (!formulario.checkValidity()) {
       formulario.reportValidity();
-      mensagem.textContent = "Confira os dados informados e tente novamente.";
+      mensagem.textContent = `Confira os dados informados e tente novamente.`;
       return;
     }
 

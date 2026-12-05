@@ -196,7 +196,7 @@ function atualizarFotoGaleria() {
   if (!imagem || fotosAtuais.length === 0) return;
 
   imagem.src = fotosAtuais[indiceFotoAtual];
-  imagem.alt = "Foto da peça no catálogo";
+  imagem.alt = `Foto ${indiceFotoAtual + 1} da peça no catálogo`;
 
   if (contador) {
     contador.textContent = `Foto ${indiceFotoAtual + 1} de ${fotosAtuais.length}`;
