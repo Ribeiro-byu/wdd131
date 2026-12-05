@@ -8,7 +8,7 @@ const PECAS_CATALOGO = [
     tamanho: "M",
     preco: 28.0,
     destaque: true,
-    imagem: "imagens/Calça jeans M.jpg",
+    imagem: "imagens/Calça jeans M.png",
     alt: "Calça jeans tamanho M"
   },
   {
@@ -18,7 +18,7 @@ const PECAS_CATALOGO = [
     tamanho: "M",
     preco: 30.0,
     destaque: true,
-    imagem: "imagens/casaco azul adulto M.jpg",
+    imagem: "imagens/casaco azul adulto M.png",
     alt: "Casaco azul adulto tamanho M"
   },
   {
@@ -28,7 +28,7 @@ const PECAS_CATALOGO = [
     tamanho: "G",
     preco: 30.0,
     destaque: true,
-    imagem: "imagens/Casaco verde G.jpg",
+    imagem: "imagens/Casaco verde G.png",
     alt: "Casaco verde tamanho G"
   },
   {
@@ -38,7 +38,7 @@ const PECAS_CATALOGO = [
     tamanho: "M",
     preco: 29.0,
     destaque: false,
-    imagem: "imagens/Casaco vermelho M.jpg",
+    imagem: "imagens/Casaco vermelho M.png",
     alt: "Casaco vermelho tamanho M"
   },
   {
@@ -48,7 +48,7 @@ const PECAS_CATALOGO = [
     tamanho: "P",
     preco: 25.0,
     destaque: false,
-    imagem: "imagens/Casaco azul infantil.jpg",
+    imagem: "imagens/Casaco azul infantil.png",
     alt: "Casaco azul infantil"
   },
   {
@@ -58,7 +58,7 @@ const PECAS_CATALOGO = [
     tamanho: "M",
     preco: 27.0,
     destaque: false,
-    imagem: "imagens/Calça jeans frente M.jpg",
+    imagem: "imagens/Calça jeans frente M.png",
     alt: "Calça jeans vista frontal tamanho M"
   },
   {
@@ -68,7 +68,7 @@ const PECAS_CATALOGO = [
     tamanho: "P",
     preco: 25.0,
     destaque: false,
-    imagem: "imagens/Casaco azul infantil fechado.jpg",
+    imagem: "imagens/Casaco azul infantil fechado.png",
     alt: "Casaco azul infantil fechado"
   }
 ];
@@ -104,68 +104,68 @@ function filtrarPecas() {
 
 function mostrarDestaques() {
   const destaquesGrid = document.querySelector("#destaques-grid");
-  if (!destaquesGrid) {
-    return;
-  }
+
+  if (!destaquesGrid) return;
 
   const destaques = PECAS_CATALOGO.filter((peca) => peca.destaque);
-  destaquesGrid.innerHTML = destaques
-    .map(
-      (peca) => `
-      <article class="card">
-        <img src="${peca.imagem}" alt="${peca.alt}" width="360" height="260" loading="lazy">
-        <h3>${peca.nome}</h3>
-        <div class="card-meta">
-          <span>Tamanho: ${peca.tamanho}</span>
-          <span class="card-preco">${formatarMoeda(peca.preco)}</span>
-        </div>
-        <a class="btn btn-secondary" href="catalogo.html">Ver no Catálogo</a>
-      </article>
-    `
-    )
-    .join("");
+
+  destaquesGrid.innerHTML = destaques.map((peca) => `
+    <article class="card">
+      <img src="${peca.imagem}" alt="${peca.alt}" width="360" height="260" loading="lazy">
+      <h3>${peca.nome}</h3>
+      <div class="card-meta">
+        <span>Tamanho: ${peca.tamanho}</span>
+        <span class="card-preco">${formatarMoeda(peca.preco)}</span>
+      </div>
+      <a class="btn btn-secondary" href="catalogo.html">Ver no Catálogo</a>
+    </article>
+  `).join("");
 }
 
 function mostrarCatalogo() {
   const lista = document.querySelector("#catalogo-lista");
-  if (!lista) {
-    return;
-  }
+
+  if (!lista) return;
 
   const pecas = filtrarPecas();
+
   if (pecas.length === 0) {
     lista.innerHTML = `<p class="alerta">Nenhuma peça encontrada com esse filtro.</p>`;
     return;
   }
 
-  lista.innerHTML = pecas
-    .map(
-      (peca) => `
-      <article class="card">
-        <img src="${peca.imagem}" alt="${peca.alt}" width="360" height="260" loading="lazy">
-        <h3>${peca.nome}</h3>
-        <div class="card-meta">
-          <span>Tamanho: ${peca.tamanho}</span>
-          <span class="card-preco">${formatarMoeda(peca.preco)}</span>
-        </div>
-        <button type="button" class="btn btn-primary btn-add" data-id="${peca.id}">Adicionar à sacola</button>
-      </article>
-    `
-    )
-    .join("");
+  lista.innerHTML = pecas.map((peca) => `
+    <article class="card">
+      <img src="${peca.imagem}" alt="${peca.alt}" width="360" height="260" loading="lazy">
+      <h3>${peca.nome}</h3>
+      <div class="card-meta">
+        <span>Tamanho: ${peca.tamanho}</span>
+        <span class="card-preco">${formatarMoeda(peca.preco)}</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-add" data-id="${peca.id}">
+        Adicionar à sacola
+      </button>
+    </article>
+  `).join("");
 }
 
 function adicionarSacola(id) {
   const peca = PECAS_CATALOGO.find((item) => item.id === id);
-  if (!peca) {
-    return;
-  }
+
+  if (!peca) return;
 
   const itemExistente = sacola.find((item) => item.id === id);
+
   if (itemExistente) {
     itemExistente.qtd += 1;
   } else {
-    sacola.push({ id: peca.id, nome: peca.nome, tamanho: peca.tamanho, preco: peca.preco, qtd: 1 });
+    sacola.push({
+      id: peca.id,
+      nome: peca.nome,
+      tamanho: peca.tamanho,
+      preco: peca.preco,
+      qtd: 1
+    });
   }
 
   guardarSacola();
@@ -175,11 +175,14 @@ function adicionarSacola(id) {
 function mostrarSacola() {
   const itensEl = document.querySelector("#sacola-itens");
   const resumoEl = document.querySelector("#resumo-pedido");
-  if (!itensEl || !resumoEl) {
-    return;
-  }
 
-  const subtotal = sacola.reduce((soma, item) => soma + item.preco * item.qtd, 0);
+  if (!itensEl || !resumoEl) return;
+
+  const subtotal = sacola.reduce(
+    (soma, item) => soma + item.preco * item.qtd,
+    0
+  );
+
   const tipoFrete = document.querySelector("#tipo-frete")?.value || "retirada";
   const valorFrete = sacola.length === 0 ? 0 : (FRETES[tipoFrete] ?? 0);
   const total = subtotal + valorFrete;
@@ -187,16 +190,12 @@ function mostrarSacola() {
   if (sacola.length === 0) {
     itensEl.innerHTML = `<p>A sacola está vazia.</p>`;
   } else {
-    itensEl.innerHTML = sacola
-      .map(
-        (item) => `
-        <div class="sacola-linha">
-          <span>${item.nome} (${item.tamanho}) × ${item.qtd}</span>
-          <strong>${formatarMoeda(item.preco * item.qtd)}</strong>
-        </div>
-      `
-      )
-      .join("");
+    itensEl.innerHTML = sacola.map((item) => `
+      <div class="sacola-linha">
+        <span>${item.nome} (${item.tamanho}) × ${item.qtd}</span>
+        <strong>${formatarMoeda(item.preco * item.qtd)}</strong>
+      </div>
+    `).join("");
   }
 
   resumoEl.innerHTML = `
@@ -213,6 +212,7 @@ function iniciarCatalogo() {
 
   document.querySelector("#catalogo-lista")?.addEventListener("click", (evento) => {
     const botao = evento.target.closest(".btn-add");
+
     if (botao) {
       adicionarSacola(botao.dataset.id);
     }
@@ -220,19 +220,26 @@ function iniciarCatalogo() {
 
   document.querySelector("#btn-finalizar-pedido")?.addEventListener("click", () => {
     const msgEl = document.querySelector("#confirmacao-pedido");
-    if (!msgEl) {
-      return;
-    }
+
+    if (!msgEl) return;
+
     if (sacola.length === 0) {
       msgEl.innerHTML = `<p class="alerta">Adicione pelo menos uma peça antes de finalizar.</p>`;
       return;
     }
 
     const totalPecas = sacola.reduce((soma, item) => soma + item.qtd, 0);
+
     sacola = [];
     guardarSacola();
     mostrarSacola();
-    msgEl.innerHTML = `<p class="sucesso">Pedido registrado (${totalPecas} peça(s)). Obrigado pela sua compra consciente!</p>`;
+
+    msgEl.innerHTML = `
+      <p class="sucesso">
+        Pedido registrado (${totalPecas} peça(s)).
+        Obrigado pela sua compra consciente!
+      </p>
+    `;
   });
 
   mostrarDestaques();
